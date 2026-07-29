@@ -1,4 +1,6 @@
+// =====================
 // UpLift Badge System
+// =====================
 
 
 const badges = {
@@ -12,7 +14,7 @@ const badges = {
 
         description: "Complete your first workout",
 
-        category: "Getting Started"
+        requirement: () => userData.workoutsCompleted >= 1
 
     },
 
@@ -25,7 +27,7 @@ const badges = {
 
         description: "Complete 5 core workouts",
 
-        category: "Core"
+        requirement: () => userData.coreWorkouts >= 5
 
     },
 
@@ -38,20 +40,46 @@ const badges = {
 
         description: "Complete 5 strength workouts",
 
-        category: "Strength"
+        requirement: () => userData.strengthWorkouts >= 5
 
     },
 
 
-    consistency: {
+    flexibilityFlow: {
 
-        name: "3 Day Flame",
+        name: "Flexibility Flow",
 
-        icon: "🔥",
+        icon: "🩰",
 
-        description: "Complete workouts for 3 days",
+        description: "Complete 10 flexibility sessions",
 
-        category: "Consistency"
+        requirement: () => userData.flexibilitySessions >= 10
+
+    },
+
+
+    backspotPower: {
+
+        name: "Backspot Power",
+
+        icon: "🤸",
+
+        description: "Complete 10 backspot workouts",
+
+        requirement: () => userData.backspotWorkouts >= 10
+
+    },
+
+
+    dedicatedAthlete: {
+
+        name: "Dedicated Athlete",
+
+        icon: "🏆",
+
+        description: "Complete 50 workouts",
+
+        requirement: () => userData.workoutsCompleted >= 50
 
     }
 
@@ -62,33 +90,63 @@ const badges = {
 
 
 
-function checkBadges() {
+
+function checkBadges(){
 
 
-    if (
-
-        userData.workoutsCompleted >= 1 &&
-
-        !userData.unlockedBadges.includes("firstStep")
-
-    ) {
+    Object.keys(badges).forEach(badgeID => {
 
 
-        userData.unlockedBadges.push("firstStep");
+
+        const badge = badges[badgeID];
 
 
-        alert(
 
-            "🎉 Badge Unlocked!\n\n🌱 First Step"
+        if(
 
-        );
+            badge.requirement()
+
+            &&
+
+            !userData.unlockedBadges.includes(badgeID)
+
+        ){
 
 
-    }
+
+            userData.unlockedBadges.push(badgeID);
+
+
+
+            alert(
+
+                "🎉 Badge Unlocked!\n\n"
+
+                +
+
+                badge.icon
+
+                +
+
+                " "
+
+                +
+
+                badge.name
+
+            );
+
+
+        }
+
+
+
+    });
 
 
 
     saveUserData();
+
 
 
 }
