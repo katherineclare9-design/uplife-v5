@@ -1,6 +1,12 @@
-let userData = JSON.parse(localStorage.getItem("upliftData")) || {
+// =====================
+// UpLift User Data v2.0
+// =====================
 
-    // PROFILE (NEVER RESET)
+const defaultUserData = {
+
+    // =====================
+    // PROFILE
+    // =====================
 
     profileCreated: false,
     profileName: "",
@@ -8,35 +14,41 @@ let userData = JSON.parse(localStorage.getItem("upliftData")) || {
     goal: "",
     profileDate: "",
 
-
-    // SETTINGS (NEVER RESET)
+    // =====================
+    // SETTINGS
+    // =====================
 
     mode: "Regular",
     arfidSupport: false,
 
-
+    // =====================
     // PROGRESS
+    // =====================
 
     xp: 0,
     level: 1,
     xpToNextLevel: 100,
-
     streak: 0,
 
     workoutsCompleted: 0,
 
-
-    // SAVED CHECKS
+    // =====================
+    // DAILY WORKOUTS
+    // =====================
 
     completedToday: [],
+    completedDate: "",
 
-
+    // =====================
     // BADGES
+    // =====================
 
     unlockedBadges: [],
+    badgeDates: {},
 
-
-    // CATEGORIES
+    // =====================
+    // WORKOUT STATS
+    // =====================
 
     coreWorkouts: 0,
     strengthWorkouts: 0,
@@ -44,31 +56,108 @@ let userData = JSON.parse(localStorage.getItem("upliftData")) || {
     flexibilitySessions: 0,
     lowerBodyWorkouts: 0,
     upperBodyWorkouts: 0,
-    jumpSessions: 0
+    jumpSessions: 0,
+
+    // =====================
+    // NUTRITION
+    // =====================
+
+    calorieGoal: 2000,
+
+    caloriesToday: 0,
+
+    proteinToday: 0,
+
+    carbsToday: 0,
+
+    fatsToday: 0,
+
+    meals: [],
+
+    waterToday: 0,
+
+    safeFoods: [],
+
+    favoriteFoods: [],
+
+    foodsToTry: [],
+
+    nutritionNotes: ""
 
 };
 
 
 
-function saveUserData(){
+// =====================
+// LOAD USER DATA
+// =====================
+
+let userData = JSON.parse(localStorage.getItem("upliftData")) || {};
+
+
+
+// =====================
+// ADD MISSING FIELDS
+// (Keeps old saves working)
+// =====================
+
+for (const key in defaultUserData) {
+
+    if (!(key in userData)) {
+
+        userData[key] = defaultUserData[key];
+
+    }
+
+}
+
+
+
+// =====================
+// RESET DAILY CHECKBOXES
+// =====================
+
+const today = new Date().toLocaleDateString();
+
+if (userData.completedDate !== today) {
+
+    userData.completedToday = [];
+
+    userData.completedDate = today;
+
+}
+
+
+
+// =====================
+// SAVE
+// =====================
+
+function saveUserData() {
 
     localStorage.setItem(
+
         "upliftData",
+
         JSON.stringify(userData)
+
     );
 
 }
 
 
 
-function resetProgress(){
+// =====================
+// RESET PROGRESS
+// =====================
 
+function resetProgress() {
 
-    if(!confirm(
-        "Reset progress only? Your profile and settings will stay."
-    )) return;
+    if (!confirm("Reset ALL progress? Your profile and settings will stay.")) {
 
+        return;
 
+    }
 
     userData.xp = 0;
 
@@ -82,7 +171,11 @@ function resetProgress(){
 
     userData.completedToday = [];
 
+    userData.completedDate = "";
+
     userData.unlockedBadges = [];
+
+    userData.badgeDates = {};
 
     userData.coreWorkouts = 0;
 
@@ -98,7 +191,17 @@ function resetProgress(){
 
     userData.jumpSessions = 0;
 
+    userData.caloriesToday = 0;
 
+    userData.proteinToday = 0;
+
+    userData.carbsToday = 0;
+
+    userData.fatsToday = 0;
+
+    userData.meals = [];
+
+    userData.waterToday = 0;
 
     saveUserData();
 
