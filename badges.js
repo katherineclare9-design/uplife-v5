@@ -1,346 +1,169 @@
 // =====================
-// UpLift Badge System
+// UpLift Badge System v2
 // =====================
-
 
 const badges = {
 
-
     // =====================
-    // GETTING STARTED
+    // Getting Started
     // =====================
-
 
     firstStep: {
-
         name: "First Step",
-
         icon: "🌱",
-
-        description: "Complete your first workout",
-
+        description: "Complete your first workout.",
+        category: "Getting Started",
+        rarity: "Common",
+        goal: 1,
+        progress: () => userData.workoutsCompleted,
         requirement: () => userData.workoutsCompleted >= 1
-
     },
 
-
-    buildingMomentum: {
-
+    fiveWorkouts: {
         name: "Building Momentum",
+        icon: "🚀",
+        description: "Complete 5 workouts.",
+        category: "Getting Started",
+        rarity: "Common",
+        goal: 5,
+        progress: () => userData.workoutsCompleted,
+        requirement: () => userData.workoutsCompleted >= 5
+    },
 
-        icon: "🌿",
-
-        description: "Complete 10 workouts",
-
+    tenWorkouts: {
+        name: "Committed Athlete",
+        icon: "🏅",
+        description: "Complete 10 workouts.",
+        category: "Getting Started",
+        rarity: "Rare",
+        goal: 10,
+        progress: () => userData.workoutsCompleted,
         requirement: () => userData.workoutsCompleted >= 10
-
     },
-
-
-    dedicatedAthlete: {
-
-        name: "Dedicated Athlete",
-
-        icon: "🏆",
-
-        description: "Complete 50 workouts",
-
-        requirement: () => userData.workoutsCompleted >= 50
-
-    },
-
-
-    centuryAthlete: {
-
-        name: "Century Athlete",
-
-        icon: "💯",
-
-        description: "Complete 100 workouts",
-
-        requirement: () => userData.workoutsCompleted >= 100
-
-    },
-
-
-
-
 
     // =====================
-    // CORE
+    // Core
     // =====================
-
 
     coreStarter: {
-
         name: "Core Starter",
-
         icon: "🔥",
-
-        description: "Complete 5 core workouts",
-
+        description: "Complete 5 core workouts.",
+        category: "Core",
+        rarity: "Common",
+        goal: 5,
+        progress: () => userData.coreWorkouts,
         requirement: () => userData.coreWorkouts >= 5
-
     },
-
 
     coreCrusher: {
-
         name: "Core Crusher",
-
         icon: "💥",
-
-        description: "Complete 25 core workouts",
-
+        description: "Complete 25 core workouts.",
+        category: "Core",
+        rarity: "Rare",
+        goal: 25,
+        progress: () => userData.coreWorkouts,
         requirement: () => userData.coreWorkouts >= 25
-
     },
 
-
-    coreMaster: {
-
-        name: "Core Master",
-
-        icon: "👑",
-
-        description: "Complete 100 core workouts",
-
-        requirement: () => userData.coreWorkouts >= 100
-
-    },
-
-
-
-
-
     // =====================
-    // STRENGTH
+    // Strength
     // =====================
-
 
     strengthStarter: {
-
         name: "Strength Starter",
-
         icon: "💪",
-
-        description: "Complete 5 strength workouts",
-
+        description: "Complete 5 strength workouts.",
+        category: "Strength",
+        rarity: "Common",
+        goal: 5,
+        progress: () => userData.strengthWorkouts,
         requirement: () => userData.strengthWorkouts >= 5
-
     },
 
-
-    strengthBuilder: {
-
-        name: "Strength Builder",
-
-        icon: "⚡",
-
-        description: "Complete 25 strength workouts",
-
-        requirement: () => userData.strengthWorkouts >= 25
-
-    },
-
-
-    strengthLegend: {
-
-        name: "Strength Legend",
-
+    strengthMaster: {
+        name: "Strength Master",
         icon: "🏋️",
-
-        description: "Complete 100 strength workouts",
-
-        requirement: () => userData.strengthWorkouts >= 100
-
+        description: "Complete 25 strength workouts.",
+        category: "Strength",
+        rarity: "Epic",
+        goal: 25,
+        progress: () => userData.strengthWorkouts,
+        requirement: () => userData.strengthWorkouts >= 25
     },
 
-
-
-
-
     // =====================
-    // FLEXIBILITY
+    // Flexibility
     // =====================
-
 
     flexibilityFlow: {
-
         name: "Flexibility Flow",
-
         icon: "🩰",
-
-        description: "Complete 10 flexibility sessions",
-
+        description: "Complete 10 flexibility sessions.",
+        category: "Flexibility",
+        rarity: "Rare",
+        goal: 10,
+        progress: () => userData.flexibilitySessions,
         requirement: () => userData.flexibilitySessions >= 10
-
     },
 
-
-    flexibilityMaster: {
-
-        name: "Flexibility Master",
-
-        icon: "🌈",
-
-        description: "Complete 50 flexibility sessions",
-
-        requirement: () => userData.flexibilitySessions >= 50
-
-    },
-
-
-
-
-
     // =====================
-    // BACKSPOT
+    // Backspot
     // =====================
-
 
     backspotPower: {
-
         name: "Backspot Power",
-
         icon: "🤸",
-
-        description: "Complete 10 backspot workouts",
-
+        description: "Complete 10 backspot workouts.",
+        category: "Backspot",
+        rarity: "Rare",
+        goal: 10,
+        progress: () => userData.backspotWorkouts,
         requirement: () => userData.backspotWorkouts >= 10
-
     },
-
-
-    backspotMaster: {
-
-        name: "Backspot Master",
-
-        icon: "👑",
-
-        description: "Complete 50 backspot workouts",
-
-        requirement: () => userData.backspotWorkouts >= 50
-
-    },
-
-
-
-
 
     // =====================
-    // LEVELS
+    // Legendary
     // =====================
 
-
-    levelFive: {
-
-        name: "Level 5",
-
-        icon: "⭐",
-
-        description: "Reach Level 5",
-
-        requirement: () => userData.level >= 5
-
-    },
-
-
-    levelTen: {
-
-        name: "Level 10",
-
-        icon: "🌟",
-
-        description: "Reach Level 10",
-
-        requirement: () => userData.level >= 10
-
-    },
-
-
-    levelTwentyFive: {
-
-        name: "Level 25",
-
-        icon: "👑",
-
-        description: "Reach Level 25",
-
-        requirement: () => userData.level >= 25
-
+    dedicatedAthlete: {
+        name: "Dedicated Athlete",
+        icon: "🏆",
+        description: "Complete 50 workouts.",
+        category: "Legendary",
+        rarity: "Legendary",
+        goal: 50,
+        progress: () => userData.workoutsCompleted,
+        requirement: () => userData.workoutsCompleted >= 50
     }
-
-
-
-
 
 };
 
+function checkBadges() {
 
+    Object.keys(badges).forEach(id => {
 
+        const badge = badges[id];
 
+        if (
+            badge.requirement() &&
+            !userData.unlockedBadges.includes(id)
+        ) {
 
-
-
-// =====================
-// BADGE CHECKING
-// =====================
-
-
-function checkBadges(){
-
-
-    Object.keys(badges).forEach(badgeID => {
-
-
-        const badge = badges[badgeID];
-
-
-
-        if(
-
-            badge.requirement()
-
-            &&
-
-            !userData.unlockedBadges.includes(badgeID)
-
-        ){
-
-
-            userData.unlockedBadges.push(badgeID);
-
-
+            userData.unlockedBadges.push(id);
 
             alert(
-
-                "🎉 Badge Unlocked!\n\n"
-
-                +
-
-                badge.icon
-
-                +
-
-                " "
-
-                +
-
+                "🎉 Badge Unlocked!\n\n" +
+                badge.icon +
+                " " +
                 badge.name
-
             );
-
 
         }
 
-
-
     });
 
-
-
     saveUserData();
-
 
 }
